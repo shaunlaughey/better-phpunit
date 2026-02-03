@@ -66,6 +66,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "This string will be appended to the phpunit command, it's a great place to add flags like '--stop-on-failure'"
                 },
                 "better-phpunit.phpunitBinary": {
@@ -74,6 +75,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "A custom phpunit binary. Ex: 'phpunit', '/usr/local/bin/phpunit'"
                 },
                 "better-phpunit.pestBinary": {
@@ -82,6 +84,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "A custom Pest binary. Ex: 'pest', '/usr/local/bin/pest'"
                 },
                 "better-phpunit.xmlConfigFilepath": {
@@ -90,6 +93,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "Absolute path for the PHPUnit XML configuration file"
                 },
                 "better-phpunit.suiteSuffix": {
@@ -98,11 +102,13 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "Specify options to appended only to the 'run suite' command, for example add options like '--testsuite unit' or '--coverage  --coverage-xml'"
                 },
                 "better-phpunit.ssh.enable": {
                     "type": "boolean",
                     "default": false,
+                    "scope": "resource",
                     "description": "Run tests over SSH"
                 },
                 "better-phpunit.ssh.user": {
@@ -111,6 +117,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "The user to connect as when running test via SSH"
                 },
                 "better-phpunit.ssh.host": {
@@ -119,6 +126,7 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "The hostname to use when running tests via SSH"
                 },
                 "better-phpunit.ssh.port": {
@@ -126,11 +134,13 @@
                         "integer"
                     ],
                     "default": 22,
+                    "scope": "resource",
                     "description": "The port to use when running tests via SSH.  Deprecated, set better-phpunit.options to '-p[port]' on Linux/Mac, and '-P [port]' on Windows."
                 },
                 "better-phpunit.ssh.paths": {
                     "type": "object",
                     "default": {},
+                    "scope": "resource",
                     "description": "The SSH path map. Keys are local (host) paths and values are remote (guest) paths."
                 },
                 "better-phpunit.ssh.binary": {
@@ -139,11 +149,13 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "The path (and flags) to an SSH-compatible binary. If null it will use SSH on *nix and Putty on Windows."
                 },
                 "better-phpunit.ssh.disableAllOptions": {
                     "type": "boolean",
                     "default": false,
+                    "scope": "resource",
                     "description": "Do not include any config options in SSH command."
                 },
                 "better-phpunit.ssh.options": {
@@ -152,11 +164,13 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "Additional command line options to pass to ssh/putty/plink"
                 },
                 "better-phpunit.docker.enable": {
                     "type": "boolean",
                     "default": false,
+                    "scope": "resource",
                     "description": "Run tests within a Docker container"
                 },
                 "better-phpunit.docker.command": {
@@ -165,11 +179,13 @@
                         "null"
                     ],
                     "default": null,
+                    "scope": "resource",
                     "description": "The Docker command to execute a container. If null, an error will be thrown during execution."
                 },
                 "better-phpunit.docker.paths": {
                     "type": "object",
                     "default": {},
+                    "scope": "resource",
                     "description": "The docker path map. Keys are local (host) paths and values are remote (container) paths."
                 }
             }
@@ -224,7 +240,7 @@
         "@types/vscode": "^1.74.0",
         "@typescript-eslint/eslint-plugin": "^6.7.0",
         "@typescript-eslint/parser": "^6.7.0",
-        "@vscode/test-electron": "^2.5.2",
+        "@vscode/test-electron": "^2.3.0",
         "eslint": "^8.26.0",
         "glob": "^7.1.4",
         "mocha": "^10.2.0",

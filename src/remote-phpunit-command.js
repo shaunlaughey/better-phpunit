@@ -7,7 +7,7 @@ module.exports = class RemotePhpUnitCommand extends PhpUnitCommand {
     constructor(options) {
         super(options);
 
-        this.config = vscode.workspace.getConfiguration("better-phpunit", this.workspaceFolder);
+        this.config = vscode.workspace.getConfiguration("better-phpunit", this.workspaceFolder?.uri);
     }
 
     get file() {
@@ -29,12 +29,12 @@ module.exports = class RemotePhpUnitCommand extends PhpUnitCommand {
     }
 
     get paths() {
-        return this.config.get("ssh.paths");
+        return this._expandPathMap(this.config.get("ssh.paths"));
     }
 
     get sshBinary() {
         if (this.config.get("ssh.binary")) {
-            return this.config.get("ssh.binary");
+            return this._expandSettingValue(this.config.get("ssh.binary"));
         }
 
         return "ssh";

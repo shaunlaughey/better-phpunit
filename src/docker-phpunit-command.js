@@ -3,12 +3,12 @@ const RemotePhpUnitCommand = require('./remote-phpunit-command');
 
 module.exports = class DockerPhpUnitCommand extends RemotePhpUnitCommand {
     get paths() {
-        return this.config.get("docker.paths");
+        return this._expandPathMap(this.config.get("docker.paths"));
     }
 
     get dockerCommand() {
         if (this.config.get("docker.command")) {
-            return this.config.get("docker.command");
+            return this._expandSettingValue(this.config.get("docker.command"));
         }
 
         const msg = "No better-phpunit.docker.command was specified in the settings";

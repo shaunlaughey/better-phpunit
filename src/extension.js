@@ -12,9 +12,12 @@ module.exports.activate = function (context) {
         let command;
         const workspaceFolder = getWorkspaceFolderFromActiveEditor();
 
-        if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("docker.enable")) {
+        // Use the workspace folder URI as the resource parameter for proper scoping.
+        const config = vscode.workspace.getConfiguration("better-phpunit", workspaceFolder?.uri);
+
+        if (config.get("docker.enable")) {
             command = new DockerPhpUnitCommand({ workspaceFolder });
-        } else if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("ssh.enable")) {
+        } else if (config.get("ssh.enable")) {
             command = new RemotePhpUnitCommand({ workspaceFolder });
         } else {
             command = new PhpUnitCommand({ workspaceFolder });
@@ -27,9 +30,9 @@ module.exports.activate = function (context) {
         let command;
         const workspaceFolder = getWorkspaceFolderFromActiveEditor();
 
-        if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("docker.enable")) {
+        if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder?.uri).get("docker.enable")) {
             command = new DockerPhpUnitCommand({ runFile: true, workspaceFolder });
-        } else if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("ssh.enable")) {
+        } else if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder?.uri).get("ssh.enable")) {
             command = new RemotePhpUnitCommand({ runFile: true, workspaceFolder });
         } else {
             command = new PhpUnitCommand({ runFile: true, workspaceFolder });
@@ -42,9 +45,9 @@ module.exports.activate = function (context) {
         let command;
         const workspaceFolder = getWorkspaceFolderFromActiveEditor();
 
-        if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("docker.enable")) {
+        if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder?.uri).get("docker.enable")) {
             command = new DockerPhpUnitCommand({ runFullSuite: true, workspaceFolder });
-        } else if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).get("ssh.enable")) {
+        } else if (vscode.workspace.getConfiguration("better-phpunit", workspaceFolder?.uri).get("ssh.enable")) {
             command = new RemotePhpUnitCommand({ runFullSuite: true, workspaceFolder });
         } else {
             command = new PhpUnitCommand({ runFullSuite: true, workspaceFolder });
@@ -96,7 +99,8 @@ function setGlobalCommandInstance(commandInstance) {
 function getWorkspaceFolderFromActiveEditor() {
     const activeEditor = vscode.window.activeTextEditor;
     if (activeEditor) {
-        return vscode.workspace.getWorkspaceFolder(activeEditor.document.uri);
+        const folder = vscode.workspace.getWorkspaceFolder(activeEditor.document.uri);
+        return folder;
     }
     return undefined;
 }

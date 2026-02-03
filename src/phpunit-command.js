@@ -26,7 +26,7 @@ module.exports = class PhpUnitCommand {
             return this.lastOutput;
         }
 
-        let suiteSuffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('suiteSuffix');
+        let suiteSuffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder?.uri).get('suiteSuffix');
         suiteSuffix = suiteSuffix ? ' '.concat(suiteSuffix) : '';
 
         if (this.runFullSuite) {
@@ -44,6 +44,31 @@ module.exports = class PhpUnitCommand {
         return this._normalizePath(vscode.window.activeTextEditor.document.fileName);
     }
 
+    _expandSettingValue(value) {
+        if (typeof value !== 'string') {
+            return value;
+        }
+
+        const workspacePath = this.workspaceFolder?.uri?.fsPath;
+        if (!workspacePath) {
+            return value;
+        }
+
+        return value.replace(/\$\{workspaceFolder\}/g, workspacePath);
+    }
+
+    _expandPathMap(pathMap) {
+        if (!pathMap || typeof pathMap !== 'object') {
+            return pathMap;
+        }
+
+        const expandedEntries = Object.entries(pathMap).map(([localPath, remotePath]) => {
+            return [this._expandSettingValue(localPath), remotePath];
+        });
+
+        return Object.fromEntries(expandedEntries);
+    }
+
     get filter() {
         if (this.isPest) {
             return this.method ? ` --filter ${this.method}` : '';
@@ -55,7 +80,7 @@ module.exports = class PhpUnitCommand {
     }
 
     get configuration() {
-        let configFilepath = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('xmlConfigFilepath');
+        let configFilepath = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder?.uri).get('xmlConfigFilepath');
         if (configFilepath !== null) {
             return ` --configuration ${configFilepath}`;
         }
@@ -65,7 +90,7 @@ module.exports = class PhpUnitCommand {
     }
 
     get suffix() {
-        let suffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('commandSuffix');
+        let suffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder?.uri).get('commandSuffix');
 
         return suffix ? ' ' + suffix : ''; // Add a space before the suffix.
     }
@@ -78,9 +103,10 @@ module.exports = class PhpUnitCommand {
 
     get binary() {
         const binaryKey = this.isPest ? 'pestBinary' : 'phpunitBinary';
+        const customBinary = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder?.uri).get(binaryKey);
 
-        if (vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get(binaryKey)) {
-            return vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get(binaryKey)
+        if (customBinary) {
+            return customBinary;
         }
 
         const binary = this.isPest ? 'pest' : 'phpunit';
@@ -128,8 +154,6 @@ module.exports = class PhpUnitCommand {
         }
 
         const isPest = fs.readFileSync(composerJson, 'utf8').includes('"pestphp/pest"');
-        const end = Date.now();
-        console.log(`Checking for Pest: ${end - start}ms`)
 
         return isPest;
     }
