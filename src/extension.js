@@ -1,5 +1,5 @@
 const vscode = require('vscode');
-const PhpUnitCommand = require('./phpunit-command');
+const PhpUnitCommand = require('./phpunit-command.js');
 const RemotePhpUnitCommand = require('./remote-phpunit-command.js');
 const DockerPhpUnitCommand = require('./docker-phpunit-command.js');
 

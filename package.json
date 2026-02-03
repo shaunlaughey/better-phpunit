@@ -2,7 +2,7 @@
     "name": "better-phpunit-multiroot",
     "displayName": "Better PHPUnit (Multi-root)",
     "description": "A fork of Better PHPUnit with per-root folder settings support",
-    "version": "1.6.3",
+    "version": "1.6.6",
     "publisher": "shaunlaughey",
     "engines": {
         "vscode": "^1.74.0"
@@ -20,7 +20,7 @@
         "onCommand:better-phpunit.run-file",
         "onCommand:better-phpunit.run-suite"
     ],
-    "main": "./src/extension",
+    "main": "./src/extension.js",
     "contributes": {
         "commands": [
             {
