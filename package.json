@@ -1,15 +1,15 @@
 {
-    "name": "better-phpunit",
-    "displayName": "Better PHPUnit",
-    "description": "A better PHPUnit test runner",
-    "version": "1.6.2",
-    "publisher": "calebporzio",
+    "name": "better-phpunit-multiroot",
+    "displayName": "Better PHPUnit (Multi-root)",
+    "description": "A fork of Better PHPUnit with per-root folder settings support",
+    "version": "1.6.3",
+    "publisher": "shaunlaughey",
     "engines": {
         "vscode": "^1.74.0"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/calebporzio/better-phpunit.git"
+        "url": "https://github.com/shaunlaughey/better-phpunit.git"
     },
     "icon": "icon.png",
     "categories": [
@@ -240,7 +240,7 @@
         "@types/vscode": "^1.74.0",
         "@typescript-eslint/eslint-plugin": "^6.7.0",
         "@typescript-eslint/parser": "^6.7.0",
-        "@vscode/test-electron": "^2.3.0",
+        "@vscode/test-electron": "^2.4.0",
         "eslint": "^8.26.0",
         "glob": "^7.1.4",
         "mocha": "^10.2.0",
