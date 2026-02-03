@@ -18,7 +18,7 @@ module.exports = class DockerPhpUnitCommand extends RemotePhpUnitCommand {
     }
 
     wrapCommand(command) {
-        if (vscode.workspace.getConfiguration("better-phpunit").get("ssh.enable")) {
+        if (vscode.workspace.getConfiguration("better-phpunit", this.workspaceFolder).get("ssh.enable")) {
             return super.wrapCommand(`${this.dockerCommand} ${command}`);
         }
         return `${this.dockerCommand} ${command}`;

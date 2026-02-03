@@ -13,6 +13,10 @@ module.exports = class PhpUnitCommand {
             ? options.runFile
             : false;
 
+        this.workspaceFolder = options !== undefined
+            ? options.workspaceFolder
+            : undefined;
+
         this.lastOutput;
         this.isPest = this._isPest();
     }
@@ -22,7 +26,7 @@ module.exports = class PhpUnitCommand {
             return this.lastOutput;
         }
 
-        let suiteSuffix = vscode.workspace.getConfiguration('better-phpunit').get('suiteSuffix');
+        let suiteSuffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('suiteSuffix');
         suiteSuffix = suiteSuffix ? ' '.concat(suiteSuffix) : '';
 
         if (this.runFullSuite) {
@@ -51,7 +55,7 @@ module.exports = class PhpUnitCommand {
     }
 
     get configuration() {
-        let configFilepath = vscode.workspace.getConfiguration('better-phpunit').get('xmlConfigFilepath');
+        let configFilepath = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('xmlConfigFilepath');
         if (configFilepath !== null) {
             return ` --configuration ${configFilepath}`;
         }
@@ -61,7 +65,7 @@ module.exports = class PhpUnitCommand {
     }
 
     get suffix() {
-        let suffix = vscode.workspace.getConfiguration('better-phpunit').get('commandSuffix');
+        let suffix = vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get('commandSuffix');
 
         return suffix ? ' ' + suffix : ''; // Add a space before the suffix.
     }
@@ -75,8 +79,8 @@ module.exports = class PhpUnitCommand {
     get binary() {
         const binaryKey = this.isPest ? 'pestBinary' : 'phpunitBinary';
 
-        if (vscode.workspace.getConfiguration('better-phpunit').get(binaryKey)) {
-            return vscode.workspace.getConfiguration('better-phpunit').get(binaryKey)
+        if (vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get(binaryKey)) {
+            return vscode.workspace.getConfiguration('better-phpunit', this.workspaceFolder).get(binaryKey)
         }
 
         const binary = this.isPest ? 'pest' : 'phpunit';

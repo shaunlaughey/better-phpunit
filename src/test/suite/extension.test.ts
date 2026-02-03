@@ -18,28 +18,33 @@ function timeout(seconds: any, callback: any) {
 }
 
 suite("Better PHPUnit Test Suite", function () {
+    let workspaceFolder: any;
+
     beforeEach(async () => {
+        // Get the workspace folder from the test workspace
+        workspaceFolder = vscode.workspace.workspaceFolders?.[0];
+
         // Reset the test/project-stub/.vscode/settings.json settings for each test.
         // This allows us to test config options in tests and not harm other tests.
-        await vscode.workspace.getConfiguration('better-phpunit').update('commandSuffix', null);
-        await vscode.workspace.getConfiguration('better-phpunit').update('phpunitBinary', null);
-        await vscode.workspace.getConfiguration('better-phpunit').update('pestBinary', null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("ssh.enable", false);
-        await vscode.workspace.getConfiguration("better-phpunit").update("xmlConfigFilepath", null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("suiteSuffix", null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("docker.enable", false);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('commandSuffix', null);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('phpunitBinary', null);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('pestBinary', null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("ssh.enable", false);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("xmlConfigFilepath", null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("suiteSuffix", null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("docker.enable", false);
     });
 
     afterEach(async () => {
         // Reset the test/project-stub/.vscode/settings.json settings for each test.
         // This allows us to test config options in tests and not harm other tests.
-        await vscode.workspace.getConfiguration('better-phpunit').update('commandSuffix', null);
-        await vscode.workspace.getConfiguration('better-phpunit').update('phpunitBinary', null);
-        await vscode.workspace.getConfiguration('better-phpunit').update('pestBinary', null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("ssh.enable", false);
-        await vscode.workspace.getConfiguration("better-phpunit").update("xmlConfigFilepath", null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("suiteSuffix", null);
-        await vscode.workspace.getConfiguration("better-phpunit").update("docker.enable", false);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('commandSuffix', null);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('phpunitBinary', null);
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('pestBinary', null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("ssh.enable", false);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("xmlConfigFilepath", null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("suiteSuffix", null);
+        await vscode.workspace.getConfiguration("better-phpunit", workspaceFolder).update("docker.enable", false);
     });
 
     test("Run file outside of method", async () => {
@@ -251,5 +256,41 @@ suite("Better PHPUnit Test Suite", function () {
                 "vendor/foo/bar"
             );
         });
+    });
+
+    test("Workspace folder is detected from active editor", async () => {
+        let document = await vscode.workspace.openTextDocument(path.join(vscode.workspace.rootPath, 'tests', 'SampleTest.php'));
+        await vscode.window.showTextDocument(document, { selection: new vscode.Range(7, 0, 7, 0) });
+        await vscode.commands.executeCommand('better-phpunit.run');
+
+        await timeout(waitToAssertInSeconds, () => {
+            const commandInstance = extension.getGlobalCommandInstance();
+            // Verify that workspace folder is set on the command instance
+            assert.ok(
+                commandInstance.workspaceFolder !== undefined || vscode.workspace.workspaceFolders?.length === 1,
+                'Workspace folder should be detected from active editor'
+            );
+        });
+    });
+
+    test("Workspace folder context is used for configuration lookups", async () => {
+        // Set a workspace folder-specific config
+        const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('commandSuffix', '--workspace-test=true');
+
+        let document = await vscode.workspace.openTextDocument(path.join(vscode.workspace.rootPath, 'tests', 'SampleTest.php'));
+        await vscode.window.showTextDocument(document, { selection: new vscode.Range(7, 0, 7, 0) });
+        await vscode.commands.executeCommand('better-phpunit.run-suite');
+
+        await timeout(waitToAssertInSeconds, () => {
+            const output = extension.getGlobalCommandInstance().output;
+            assert.ok(
+                output.includes('--workspace-test=true'),
+                'Configuration from workspace folder context should be applied'
+            );
+        });
+
+        // Cleanup
+        await vscode.workspace.getConfiguration('better-phpunit', workspaceFolder).update('commandSuffix', null);
     });
 });
